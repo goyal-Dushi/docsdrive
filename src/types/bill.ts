@@ -13,7 +13,6 @@ export interface Product {
 	vendorName?: string;
 	gstAmount?: number;
 	paymentMode?: string;
-	rawText?: string;
 	vendorContact?: string;
 	vendorAddress?: string;
 	warrantyEnd?: string | null;

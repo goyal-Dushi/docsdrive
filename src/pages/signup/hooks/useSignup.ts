@@ -6,7 +6,10 @@ const useSignup = () => {
 	const { showToast } = useToast();
 	const [, navigate] = useLocation();
 
-	const handleSignup = async (form: Record<string, string>) => {
+	const handleSignup = async (
+		form: Record<string, string>,
+		onConfirmRequired?: (email: string, username: string) => void,
+	) => {
 		try {
 			await signUp({
 				username: form.email,
@@ -17,9 +20,13 @@ const useSignup = () => {
 					},
 				},
 			});
-			navigate(
-				`/confirm-signup?email=${form.email}&username=${form.preferred_username}`,
-			);
+			if (onConfirmRequired) {
+				onConfirmRequired(form.email, form.preferred_username);
+			} else {
+				navigate(
+					`/confirm-signup?email=${form.email}&username=${form.preferred_username}`,
+				);
+			}
 		} catch (err) {
 			if (
 				err instanceof AuthError &&

@@ -52,15 +52,13 @@ export function NumberInput({
 	const hasError = touched && error;
 
 	return (
-		<div className={clsx("flex flex-col gap-1", className)}>
+		<div className={clsx("flex flex-col gap-1.5", className)}>
 			<label
 				htmlFor={name}
-				className="text-xs font-semibold uppercase tracking-wide text-[var(--color-text-muted)]"
+				className="text-[11px] font-mono font-medium uppercase tracking-wider text-on-surface-variant"
 			>
 				{label}
-				{required && (
-					<span className="ml-0.5 text-[var(--color-error)]">*</span>
-				)}
+				{required && <span className="ml-0.5 text-error">*</span>}
 			</label>
 			<input
 				id={name}
@@ -75,17 +73,18 @@ export function NumberInput({
 				onChange={handleChange}
 				onBlur={handleBlur}
 				className={clsx(
-					"w-full rounded-lg border px-3 py-2 text-sm text-[var(--color-text-body)] placeholder-[var(--color-text-muted)] transition-colors duration-150",
-					"focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] focus:border-transparent",
-					"bg-[var(--color-bg-card)]",
+					"w-full rounded-lg border px-3.5 py-2.5 text-sm font-mono text-on-surface placeholder-outline transition-all duration-200 outline-none",
+					"bg-surface-container-lowest",
 					hasError
-						? "border-[var(--color-error)] focus:ring-[var(--color-error)]"
-						: "border-[var(--color-border)]",
-					disabled && "opacity-50 cursor-not-allowed bg-[var(--color-bg-page)]",
+						? "border-error focus:ring-3 focus:ring-error/20"
+						: "border-outline-variant focus:border-primary focus:ring-3 focus:ring-primary/20",
+					disabled && "opacity-50 cursor-not-allowed bg-surface-container-low",
 				)}
 			/>
 			{hasError && (
-				<p className="text-xs text-[var(--color-error)] mt-0.5">{error}</p>
+				<p className="text-[10px] font-bold text-error mt-0.5 uppercase tracking-wider">
+					{error}
+				</p>
 			)}
 		</div>
 	);

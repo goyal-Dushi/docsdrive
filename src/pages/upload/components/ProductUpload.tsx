@@ -67,9 +67,9 @@ const ProductUpload: React.FC<Props> = (props) => {
 								!isDisabled && fileRefs.current[product.id]?.click()
 							}
 							disabled={isDisabled}
-							className={`w-14 h-14 rounded-2xl border-2 border-dashed border-border bg-bg-page flex items-center justify-center shrink-0 transition-all ${
+							className={`w-14 h-14 rounded-2xl border-2 border-dashed border-outline-variant bg-surface-container-lowest flex items-center justify-center shrink-0 transition-all ${
 								isDisabled
-									? "opacity-50 cursor-not-allowed bg-gray-100"
+									? "opacity-50 cursor-not-allowed bg-surface-container-low"
 									: "hover:border-primary hover:bg-primary/5 cursor-pointer overflow-hidden"
 							}`}
 						>
@@ -105,10 +105,10 @@ const ProductUpload: React.FC<Props> = (props) => {
 								onChange={(e) => updateProductName(product.id, e.target.value)}
 								disabled={isDisabled}
 								placeholder="Enter product name"
-								className={`w-full rounded-2xl border border-border bg-bg-page px-5 py-3 text-sm font-bold placeholder:italic placeholder:font-normal placeholder:opacity-50 ${
+								className={`w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-5 py-3 text-sm font-bold text-on-surface placeholder-outline placeholder:font-normal ${
 									isDisabled
-										? "opacity-50 cursor-not-allowed bg-gray-100"
-										: "focus:outline-none focus:ring-2 focus:ring-primary/20"
+										? "opacity-50 cursor-not-allowed bg-surface-container-low"
+										: "focus:outline-none focus:border-primary focus:ring-3 focus:ring-primary/20"
 								}`}
 							/>
 						</div>

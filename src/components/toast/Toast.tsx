@@ -21,13 +21,13 @@ const Toast = ({ id, type, message, timeout, onRemove }: ToastProps) => {
 	const getTypeStyles = () => {
 		switch (type) {
 			case "success":
-				return "bg-green-50 text-green-800 border-green-200";
+				return "bg-surface-container-high/95 backdrop-blur-xl text-success border-tertiary/40";
 			case "warning":
-				return "bg-yellow-50 text-yellow-800 border-yellow-200";
+				return "bg-surface-container-high/95 backdrop-blur-xl text-warning border-warning/40";
 			case "error":
-				return "bg-red-50 text-red-800 border-red-200";
+				return "bg-surface-container-high/95 backdrop-blur-xl text-error border-error/40";
 			default:
-				return "bg-gray-50 text-gray-800 border-gray-200";
+				return "bg-surface-container-high/95 backdrop-blur-xl text-on-surface border-outline-variant";
 		}
 	};
 
@@ -36,7 +36,7 @@ const Toast = ({ id, type, message, timeout, onRemove }: ToastProps) => {
 			case "success":
 				return (
 					<svg
-						className="w-5 h-5 text-green-500"
+						className="w-5 h-5 text-success"
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
@@ -52,7 +52,7 @@ const Toast = ({ id, type, message, timeout, onRemove }: ToastProps) => {
 			case "warning":
 				return (
 					<svg
-						className="w-5 h-5 text-yellow-500"
+						className="w-5 h-5 text-warning"
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"
@@ -68,7 +68,7 @@ const Toast = ({ id, type, message, timeout, onRemove }: ToastProps) => {
 			case "error":
 				return (
 					<svg
-						className="w-5 h-5 text-red-500"
+						className="w-5 h-5 text-error"
 						fill="none"
 						stroke="currentColor"
 						viewBox="0 0 24 24"

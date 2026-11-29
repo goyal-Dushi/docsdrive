@@ -1,6 +1,5 @@
 import React from "react";
 import { ProductIcon } from "@/assets";
-import { TextArea } from "@/components/form";
 import type { BillDetail, Product } from "@/types/bill";
 import ProductInfo from "./components/ProductInfo";
 import DatesAndFinancials from "./components/DatesAndFinancials";
@@ -30,7 +29,7 @@ const LeftView: React.FC<LeftViewProps> = ({
 					className="bg-bg-card rounded-2xl border border-border p-8 shadow-sm"
 				>
 					<div className="flex items-center gap-4 mb-8 pb-6 border-b border-border">
-						<div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center shrink-0 border border-border">
+						<div className="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 border border-outline-variant">
 							{product.s3key ? (
 								<img
 									src={`${CLOUDFRONT_DOMAIN}/${product.s3key}`}
@@ -63,16 +62,6 @@ const LeftView: React.FC<LeftViewProps> = ({
 							product={product}
 							updateProduct={updateProduct}
 							handleValidationChange={handleValidationChange}
-						/>
-					</div>
-
-					<div className="mt-10 pt-8 border-t border-border">
-						<TextArea
-							name={`${idx}-rawText`}
-							label="Remaining Raw Text"
-							value={product.rawText || ""}
-							onChange={(v) => updateProduct(idx, "rawText", v)}
-							rows={4}
 						/>
 					</div>
 				</div>

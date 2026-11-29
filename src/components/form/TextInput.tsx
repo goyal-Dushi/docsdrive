@@ -54,7 +54,7 @@ export function TextInput({
 		<div className={clsx("flex flex-col gap-1.5", className)}>
 			<label
 				htmlFor={name}
-				className="text-[10px] font-black uppercase tracking-widest text-text-muted"
+				className="text-[11px] font-mono font-medium uppercase tracking-wider text-on-surface-variant"
 			>
 				{label}
 				{required && <span className="ml-0.5 text-error">*</span>}
@@ -70,14 +70,14 @@ export function TextInput({
 					onChange={handleChange}
 					onBlur={handleBlur}
 					className={clsx(
-						"w-full rounded-xl border-2 px-4 py-3 text-sm text-text-body placeholder-text-muted transition-all duration-200 outline-none",
-						"bg-bg-card",
-						isPassword && "pr-12",
+						"w-full rounded-lg border px-3.5 py-2.5 text-sm text-on-surface placeholder-outline transition-all duration-200 outline-none",
+						"bg-surface-container-lowest",
+						isPassword && "pr-11",
 						hasError
-							? "border-error focus:ring-4 focus:ring-error-bg border-opacity-100"
-							: "border-border focus:border-primary focus:ring-4 focus:ring-primary-light",
+							? "border-error focus:ring-3 focus:ring-error/20"
+							: "border-outline-variant focus:border-primary focus:ring-3 focus:ring-primary/20",
 						disabled &&
-							"opacity-50 cursor-not-allowed bg-bg-page border-border",
+							"opacity-50 cursor-not-allowed bg-surface-container-low border-outline-variant",
 					)}
 				/>
 				{isPassword && (
@@ -86,12 +86,12 @@ export function TextInput({
 						onClick={() => setShowPassword(!showPassword)}
 						disabled={disabled}
 						className={clsx(
-							"absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-lg text-text-muted hover:text-primary hover:bg-primary-light transition-colors duration-200",
+							"absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-primary/10 transition-colors duration-200 cursor-pointer",
 							disabled && "hidden",
 						)}
 						aria-label={showPassword ? "Hide password" : "Show password"}
 					>
-						{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+						{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
 					</button>
 				)}
 			</div>

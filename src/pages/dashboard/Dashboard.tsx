@@ -65,7 +65,7 @@ export default function DashboardPage() {
 					icon={<PlusIcon className="w-4 h-4" />}
 					iconPosition="start"
 					onClick={() => navigate("/upload")}
-					className="py-4 px-6 text-blue-500 shadow-xl shadow-blue-500/20"
+					className="py-3.5 px-6"
 				/>
 			</div>
 
@@ -73,10 +73,10 @@ export default function DashboardPage() {
 				return (
 					<section key={date} className="space-y-6">
 						<div className="flex my-4 items-center gap-4">
-							<span className="text-black uppercase tracking-[0.35em] text-muted">
+							<span className="font-mono text-xs text-on-surface-variant uppercase tracking-[0.35em]">
 								{date}
 							</span>
-							<span className="flex-1 border-t border-dashed border-border/60" />
+							<span className="flex-1 border-t border-dashed border-outline-variant/60" />
 						</div>
 						<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 							{bills.map((bill) => (

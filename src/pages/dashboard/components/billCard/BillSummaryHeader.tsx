@@ -22,20 +22,20 @@ const BillSummaryHeader: FC<BillSummaryHeaderProps> = ({
 
 	return (
 		<div
-			className="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors"
+			className="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer hover:bg-surface-container-high/50 transition-colors"
 			onClick={onToggle}
 		>
 			<div className="flex items-center gap-2 min-w-0 flex-1">
-				<h3 className="font-semibold text-sm text-gray-900 truncate flex-1">
+				<h3 className="font-semibold text-sm text-on-surface truncate flex-1">
 					{primaryProduct.productName || "Unnamed Product"}
 				</h3>
 
 				{primaryProduct.warrantyEnd && (
 					<div
-						className={`shrink-0 px-2 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap ${
+						className={`shrink-0 px-2.5 py-1 rounded-full text-[10px] font-mono font-medium whitespace-nowrap border ${
 							expired
-								? "bg-red-100 text-red-700"
-								: "bg-emerald-100 text-emerald-700"
+								? "bg-error-bg text-error border-error/30"
+								: "bg-success-bg text-success border-tertiary/30"
 						}`}
 					>
 						Warranty: {formatDate(primaryProduct.warrantyEnd)}
@@ -44,7 +44,7 @@ const BillSummaryHeader: FC<BillSummaryHeaderProps> = ({
 			</div>
 
 			<div
-				className={`text-gray-400 transition-transform duration-300 ${
+				className={`text-on-surface-variant transition-transform duration-300 ${
 					isExpanded ? "rotate-180" : ""
 				}`}
 			>

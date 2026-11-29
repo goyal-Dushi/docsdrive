@@ -90,7 +90,7 @@ const BillSummaryView: React.FC<BillSummaryViewProps> = (props) => {
 										key={file}
 										className="flex items-center gap-4 p-2 rounded-2xl bg-bg-page border border-border shadow-inner group"
 									>
-										<div className="w-10 h-10 bg-amber-100 rounded-lg flex items-center justify-center shrink-0 border border-amber-200">
+										<div className="w-10 h-10 bg-warning-bg rounded-lg flex items-center justify-center shrink-0 border border-warning/30 text-warning">
 											<FileIcon />
 										</div>
 										<div className="min-w-0 flex-1">

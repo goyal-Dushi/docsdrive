@@ -51,7 +51,7 @@ export function SelectInput({
         <div className={clsx("flex flex-col gap-1.5", className)}>
             <label
                 htmlFor={name}
-                className="text-[10px] font-black uppercase tracking-widest text-text-muted"
+                className="text-[11px] font-mono font-medium uppercase tracking-wider text-on-surface-variant"
             >
                 {label}
                 {required && <span className="ml-0.5 text-error">*</span>}
@@ -65,14 +65,14 @@ export function SelectInput({
                     onChange={handleChange}
                     onBlur={handleBlur}
                     className={clsx(
-                        "w-full rounded-xl border-2 px-4 py-3 text-sm text-text-body transition-all duration-200 outline-none appearance-none cursor-pointer",
-                        "bg-bg-card",
-                        !value && "text-text-muted",
+                        "w-full rounded-lg border px-3.5 py-2.5 text-sm text-on-surface transition-all duration-200 outline-none appearance-none cursor-pointer",
+                        "bg-surface-container-lowest",
+                        !value && "text-outline",
                         hasError
-                            ? "border-error focus:ring-4 focus:ring-error-bg border-opacity-100"
-                            : "border-border focus:border-primary focus:ring-4 focus:ring-primary-light",
+                            ? "border-error focus:ring-3 focus:ring-error/20"
+                            : "border-outline-variant focus:border-primary focus:ring-3 focus:ring-primary/20",
                         disabled &&
-                        "opacity-50 cursor-not-allowed bg-bg-page border-border",
+                        "opacity-50 cursor-not-allowed bg-surface-container-low border-outline-variant",
                     )}
                 >
                     <option value="" disabled>
@@ -85,13 +85,13 @@ export function SelectInput({
                     ))}
                 </select>
                 <svg
-                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted"
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-on-surface-variant"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
                 >
-                    <polyline points="6 6, 18 6, 12 12, 12 12, 18 18, 6 18" />
+                    <polyline points="6 9 12 15 18 9" />
                 </svg>
             </div>
             {hasError && (

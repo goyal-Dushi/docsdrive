@@ -40,7 +40,7 @@ const env = import.meta.env.MODE;
 const authHttp: XiorInstance = xior.create({
 	baseURL:
 		env === "development"
-			? import.meta.env.VITE_API_GATEWAY_DOMAIN_DEV
+			? import.meta.env.VITE_API_GATEWAY_DOMAIN_DEV || "http://localhost:3000"
 			: import.meta.env.VITE_API_GATEWAY_DOMAIN_PROD,
 	timeout: 30_000,
 	headers: {},

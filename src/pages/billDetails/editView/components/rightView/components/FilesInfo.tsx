@@ -37,15 +37,15 @@ const FilesInfo: React.FC<FilesInfoProps> = ({
 							key={file}
 							className={`flex items-center gap-4 p-2 rounded-2xl border transition-all duration-200 ${
 								isDeleted
-									? "bg-red-50 border-red-200"
-									: "bg-bg-page border-border shadow-inner"
+									? "bg-error-bg border-error/40"
+									: "bg-surface-container-low border-outline-variant"
 							}`}
 						>
 							<div
 								className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 border ${
 									isDeleted
-										? "bg-red-100 border-red-200"
-										: "bg-amber-100 border-amber-200"
+										? "bg-error-bg border-error/40 text-error"
+										: "bg-warning-bg border-warning/30 text-warning"
 								}`}
 							>
 								<FileIcon />
@@ -53,14 +53,14 @@ const FilesInfo: React.FC<FilesInfoProps> = ({
 							<div className="min-w-0 flex-1">
 								<p
 									className={`text-sm font-bold truncate mb-0.5 ${
-										isDeleted ? "text-red-700" : "text-text-body"
+										isDeleted ? "text-error" : "text-on-surface"
 									}`}
 								>
 									{fileName}
 								</p>
 								<p
-									className={`text-[9px] font-bold uppercase tracking-widest ${
-										isDeleted ? "text-red-400" : "text-text-muted"
+									className={`text-[9px] font-mono font-bold uppercase tracking-widest ${
+										isDeleted ? "text-error/80" : "text-on-surface-variant"
 									}`}
 								>
 									PDF DOCUMENT
@@ -68,7 +68,7 @@ const FilesInfo: React.FC<FilesInfoProps> = ({
 							</div>
 							{!isDeleted && (
 								<IconButton
-									icon={<TrashIcon className="text-red-500" />}
+									icon={<TrashIcon className="text-error" />}
 									onClick={() =>
 										setDeletedFile((prev) => [...prev, file])
 									}
@@ -84,7 +84,7 @@ const FilesInfo: React.FC<FilesInfoProps> = ({
 										)
 									}
 									tooltip="Undo delete"
-									className="text-red-500"
+									className="text-error"
 								/>
 							)}
 						</div>
@@ -94,22 +94,22 @@ const FilesInfo: React.FC<FilesInfoProps> = ({
 				{filesAdded.map((file, additionIdx) => (
 					<div
 						key={`${file.details.name}-${file.details.size}-${file.details.lastModified}`}
-						className="flex flex-col gap-4 p-4 rounded-2xl bg-green-50 border border-green-200 shadow-inner"
+						className="flex flex-col gap-4 p-4 rounded-2xl bg-success-bg border border-tertiary/30"
 					>
 						<div className="flex items-center gap-4">
-							<div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center shrink-0 border border-green-200 text-green-600">
+							<div className="w-10 h-10 bg-tertiary/15 rounded-lg flex items-center justify-center shrink-0 border border-tertiary/30 text-tertiary">
 								<FileIcon />
 							</div>
 							<div className="min-w-0 flex-1">
-								<p className="text-sm font-bold text-green-800 truncate mb-0.5">
+								<p className="text-sm font-bold text-on-surface truncate mb-0.5">
 									{file.details.name}
 								</p>
-								<p className="text-[9px] font-bold text-green-600 uppercase tracking-widest">
+								<p className="text-[9px] font-mono font-bold text-tertiary uppercase tracking-widest">
 									NEW FILE
 								</p>
 							</div>
 							<IconButton
-								icon={<TrashIcon className="text-red-500" />}
+								icon={<TrashIcon className="text-error" />}
 								onClick={() =>
 									setFilesAdded((prev) =>
 										prev.filter((_, i) => i !== additionIdx),
@@ -122,13 +122,13 @@ const FilesInfo: React.FC<FilesInfoProps> = ({
 						<div className="flex flex-col gap-1.5 ml-14">
 							<label
 								htmlFor={`product-select-${additionIdx}`}
-								className="text-[10px] font-black uppercase tracking-widest text-green-600"
+								className="text-[10px] font-mono font-bold uppercase tracking-widest text-tertiary"
 							>
 								Link to Product <span className="text-error">*</span>
 							</label>
 							<select
 								id={`product-select-${additionIdx}`}
-								className="w-full bg-white border border-green-200 rounded-lg px-3 py-2 text-sm font-medium text-text-body focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all"
+								className="w-full bg-surface-container-lowest border border-tertiary/40 rounded-lg px-3 py-2 text-sm font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-tertiary/40 focus:border-tertiary transition-all"
 								value={file.products[0]?.SK || ""}
 								onChange={(e) => {
 									const selectedSK = e.target.value;

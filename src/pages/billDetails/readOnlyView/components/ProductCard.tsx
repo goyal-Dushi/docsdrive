@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { EditIcon, ProductIcon } from "@/assets";
 import { IconButton } from "@/components/button";
 import type { Product } from "@/types/bill";
@@ -18,8 +17,6 @@ const CATEGORY_OPTIONS =
 		?.options ?? [];
 
 const ProductCard: React.FC<ProductCardProps> = ({ product, onEdit }) => {
-	const [rawExpanded, setRawExpanded] = useState(false);
-
 	// If the category value doesn't match any of the allowed options, show a
 	// "Select Option" placeholder instead of the raw value.
 	const displayValue = (field: FieldConfig) => {
@@ -35,7 +32,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onEdit }) => {
 		<div className="bg-bg-card rounded-2xl border border-border p-6 shadow-xs hover:shadow-sm transition-shadow">
 			<div className="flex items-center justify-between pb-5 mb-5 border-b border-border">
 				<div className="flex items-center gap-4">
-					<div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center shrink-0 border border-border">
+					<div className="w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 border border-outline-variant">
 						{product.s3key ? (
 							<img
 								src={`${CLOUDFRONT_DOMAIN}/${product.s3key}`}
@@ -106,35 +103,6 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onEdit }) => {
 						</div>
 					))}
 				</div>
-			</div>
-
-			{/* Remaining Raw Text (collapsible) */}
-			<div className="mt-6 pt-5 border-t border-border">
-				<button
-					type="button"
-					onClick={() => setRawExpanded((v) => !v)}
-					className="flex items-center justify-between w-full text-sm text-text-body font-bold cursor-pointer hover:text-primary transition-colors py-2"
-				>
-					<span>Remaining Raw Text</span>
-					<svg
-						width="18"
-						height="18"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						className={`transition-transform duration-300 ${rawExpanded ? "rotate-180" : ""}`}
-					>
-						<polyline points="6 9 12 15 18 9" />
-					</svg>
-				</button>
-				{rawExpanded && (
-					<p className="mt-4 text-xs text-text-muted font-mono leading-relaxed bg-bg-page rounded-xl p-4 border border-border shadow-inner">
-						{product.rawText || "No additional text data available."}
-					</p>
-				)}
 			</div>
 		</div>
 	);

@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { Button } from "@/components/button";
 import { TextInput } from "@/components/form";
-import { AuthLogo } from "@/components/header";
 import { useToast } from "@/hooks/useToast";
 import { useUser } from "@/context/UserContext";
 import type { ValidationRule } from "@/types";
@@ -47,7 +46,17 @@ const LOGIN_FIELDS: FieldConfig[] = [
 	},
 ];
 
-export default function LoginPage() {
+interface LoginPageProps {
+	onSwitchToSignup?: () => void;
+	onSwitchToForgotPwd?: () => void;
+	onSuccess?: () => void;
+}
+
+export default function LoginPage({
+	onSwitchToSignup,
+	onSwitchToForgotPwd,
+	onSuccess,
+}: LoginPageProps = {}) {
 	const [, navigate] = useLocation();
 	const { showToast } = useToast();
 	const { setUser } = useUser();
@@ -86,6 +95,7 @@ export default function LoginPage() {
 			
 			const currentUser = await getCurrentUser();
 			setUser({ username: currentUser.username });
+			onSuccess?.();
 			navigate("/dashboard");
 		} catch (err) {
 			if (err instanceof AuthError && err?.name === "NotAuthorizedException") {
@@ -100,65 +110,61 @@ export default function LoginPage() {
 	};
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-bg-page px-4 py-12">
-			<div className="w-full max-w-md">
-				{/* Logo */}
-				<AuthLogo />
+		<div>
+			<h1 className="text-2xl font-bold text-on-surface mb-1">Welcome back</h1>
+			<p className="text-sm text-on-surface-variant mb-6">
+				Sign in to your account to continue
+			</p>
 
-				{/* Card */}
-				<div className="bg-bg-card rounded-2xl shadow-sm border border-border p-8">
-					<h1 className="text-2xl font-bold text-text-heading mb-1">
-						Welcome back
-					</h1>
-					<p className="text-sm text-text-muted mb-6">
-						Sign in to your account to continue
-					</p>
+			<form onSubmit={handleSubmit} className="flex flex-col gap-4">
+				{LOGIN_FIELDS.map((field) => (
+					<TextInput
+						key={field.name}
+						name={field.name}
+						label={field.label}
+						type={field.type}
+						placeholder={field.placeholder}
+						value={form[field.name] ?? ""}
+						onChange={(v) => setForm((p) => ({ ...p, [field.name]: v }))}
+						onValidationChange={handleValidationChange}
+						required
+						validations={field.validations}
+					/>
+				))}
 
-					<form onSubmit={handleSubmit} className="flex flex-col gap-4">
-						{LOGIN_FIELDS.map((field) => (
-							<TextInput
-								key={field.name}
-								name={field.name}
-								label={field.label}
-								type={field.type}
-								placeholder={field.placeholder}
-								value={form[field.name] ?? ""}
-								onChange={(v) => setForm((p) => ({ ...p, [field.name]: v }))}
-								onValidationChange={handleValidationChange}
-								required
-								validations={field.validations}
-							/>
-						))}
+				<button
+					type="button"
+					onClick={() =>
+						onSwitchToForgotPwd
+							? onSwitchToForgotPwd()
+							: navigate("/forgot-password")
+					}
+					className="text-sm text-primary font-medium hover:underline self-end -mt-2 mb-2 cursor-pointer"
+				>
+					Forgot password?
+				</button>
 
-						<button
-							type="button"
-							onClick={() => navigate("/forgot-password")}
-							className="text-sm text-primary font-medium hover:underline self-end -mt-2 mb-2 cursor-pointer"
-						>
-							Forgot password?
-						</button>
+				<Button
+					label={isPending ? "Signing in…" : "Sign In"}
+					type="submit"
+					variant="primary"
+					fullWidth
+					disabled={!isFormValid || isPending}
+				/>
+			</form>
 
-						<Button
-							label={isPending ? "Signing in…" : "Sign In"}
-							type="submit"
-							variant="primary"
-							fullWidth
-							disabled={!isFormValid || isPending}
-						/>
-					</form>
-
-					<p className="mt-6 text-center text-sm text-text-muted">
-						Don't have an account?{" "}
-						<button
-							type="button"
-							onClick={() => navigate("/signup")}
-							className="text-primary font-medium hover:underline cursor-pointer"
-						>
-							Sign up
-						</button>
-					</p>
-				</div>
-			</div>
+			<p className="mt-6 text-center text-sm text-on-surface-variant">
+				Don't have an account?{" "}
+				<button
+					type="button"
+					onClick={() =>
+						onSwitchToSignup ? onSwitchToSignup() : navigate("/signup")
+					}
+					className="text-primary font-medium hover:underline cursor-pointer"
+				>
+					Sign up
+				</button>
+			</p>
 		</div>
 	);
 }

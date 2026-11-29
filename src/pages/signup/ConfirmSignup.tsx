@@ -3,7 +3,6 @@ import { useState } from "react";
 import { useLocation, useSearch } from "wouter";
 import { Button } from "@/components/button";
 import { TextInput } from "@/components/form";
-import { AuthLogo } from "@/components/header";
 import { useToast } from "@/components/toast";
 import type { ValidationRule } from "@/types";
 
@@ -32,12 +31,24 @@ const CONFIRM_FIELDS: FieldConfig[] = [
 	},
 ];
 
-export default function ConfirmSignupPage() {
+interface ConfirmSignupPageProps {
+	email?: string;
+	username?: string;
+	onSuccess?: () => void;
+	onSwitchToLogin?: () => void;
+}
+
+export default function ConfirmSignupPage({
+	email: propEmail,
+	username: propUsername,
+	onSuccess,
+	onSwitchToLogin,
+}: ConfirmSignupPageProps = {}) {
 	const [, navigate] = useLocation();
 	const search = useSearch();
 	const params = new URLSearchParams(search);
-	const email = params.get("email") || "";
-	const username = params.get("username") || "";
+	const email = propEmail ?? params.get("email") ?? "";
+	const username = propUsername ?? params.get("username") ?? "";
 
 	const { showToast } = useToast();
 	const [code, setCode] = useState("");
@@ -54,7 +65,12 @@ export default function ConfirmSignupPage() {
 				confirmationCode: code,
 			});
 			if (isSignUpComplete) {
-				navigate("/login");
+				showToast("success", "Account verified! Please sign in.");
+				if (onSuccess) {
+					onSuccess();
+				} else {
+					navigate("/");
+				}
 			}
 		} catch (err) {
 			console.error("Error while validating code: ", err);
@@ -79,60 +95,62 @@ export default function ConfirmSignupPage() {
 	};
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-bg-page px-4 py-12">
-			<div className="w-full max-w-md">
-				{/* Logo */}
-				<AuthLogo />
-
-				<div className="bg-bg-card rounded-2xl shadow-sm border border-border p-8">
-					<div className="flex items-center gap-3 mb-6">
-						<div>
-							<h1 className="text-xl font-bold text-text-heading">
-								Check your email
-							</h1>
-							<p className="text-sm text-text-muted">
-								We sent a code to{" "}
-								{username ? (
-									<strong>
-										{username} ({email})
-									</strong>
-								) : (
-									<strong>{email}</strong>
-								)}
-							</p>
-						</div>
-					</div>
-
-					<form onSubmit={handleSubmit} className="flex flex-col gap-4">
-						<TextInput
-							name="code"
-							label="Confirmation Code"
-							type="text"
-							placeholder="Enter 6-digit code"
-							value={code}
-							onChange={setCode}
-							onValidationChange={(_, valid) => setIsValid(valid)}
-							required
-							validations={CONFIRM_FIELDS[0].validations}
-						/>
-						<Button
-							label={isprocessing ? "Verifying…" : "Verify Account"}
-							type="submit"
-							variant="primary"
-							fullWidth
-							disabled={!isValid || isprocessing || isResending}
-						/>
-						<button
-							type="button"
-							onClick={handleResendCode}
-							disabled={isprocessing}
-							className="text-sm text-primary hover:underline text-center cursor-pointer disabled:opacity-50"
-						>
-							{isResending ? "Resending..." : "Resend code"}
-						</button>
-					</form>
-				</div>
+		<div>
+			<div className="mb-6">
+				<h1 className="text-xl font-bold text-on-surface">Check your email</h1>
+				<p className="text-sm text-on-surface-variant mt-1">
+					We sent a code to{" "}
+					{username ? (
+						<strong className="text-on-surface font-mono">
+							{username} ({email})
+						</strong>
+					) : (
+						<strong className="text-on-surface font-mono">{email}</strong>
+					)}
+				</p>
 			</div>
+
+			<form onSubmit={handleSubmit} className="flex flex-col gap-4">
+				<TextInput
+					name="code"
+					label="Confirmation Code"
+					type="text"
+					placeholder="Enter 6-digit code"
+					value={code}
+					onChange={setCode}
+					onValidationChange={(_, valid) => setIsValid(valid)}
+					required
+					validations={CONFIRM_FIELDS[0].validations}
+				/>
+				<Button
+					label={isprocessing ? "Verifying…" : "Verify Account"}
+					type="submit"
+					variant="primary"
+					fullWidth
+					disabled={!isValid || isprocessing || isResending}
+				/>
+				<button
+					type="button"
+					onClick={handleResendCode}
+					disabled={isprocessing}
+					className="text-sm text-primary hover:underline text-center cursor-pointer disabled:opacity-50"
+				>
+					{isResending ? "Resending..." : "Resend code"}
+				</button>
+			</form>
+
+			{onSwitchToLogin && (
+				<p className="mt-6 text-center text-sm text-on-surface-variant">
+					Already verified?{" "}
+					<button
+						type="button"
+						onClick={onSwitchToLogin}
+						className="text-primary font-medium hover:underline cursor-pointer"
+					>
+						Back to Sign in
+					</button>
+				</p>
+			)}
 		</div>
 	);
 }

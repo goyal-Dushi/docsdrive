@@ -5,13 +5,11 @@ interface StatusBadgeProps {
 }
 
 const colors: Record<string, string> = {
-	connected:
-		"bg-[var(--color-success-bg)] text-[var(--color-success)] border-[var(--color-success)]",
-	connecting:
-		"bg-[var(--color-warning-bg)] text-[var(--color-warning)] border-[var(--color-warning)]",
-	disconnected: "bg-gray-100 text-gray-500 border-gray-300",
-	error:
-		"bg-[var(--color-error-bg)] text-[var(--color-error)] border-[var(--color-error)]",
+	connected: "bg-success-bg text-success border-tertiary/40",
+	connecting: "bg-warning-bg text-warning border-warning/40",
+	disconnected:
+		"bg-surface-container-high text-on-surface-variant border-outline-variant",
+	error: "bg-error-bg text-error border-error/40",
 };
 
 const StatusBadge: React.FC<StatusBadgeProps> = (props) => {

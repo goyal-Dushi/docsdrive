@@ -1,11 +1,16 @@
 import { useState } from "react";
 import { useLocation } from "wouter";
-import { AuthLogo } from "@/components/header";
 import { EmailForm } from "./EmailForm";
 import { useConfirmNewPwd, useSendEmail } from "./hooks";
 import { ResetPasswordForm } from "./ResetPasswordForm";
 
-export default function ForgotPwdPage() {
+interface ForgotPwdPageProps {
+	onSwitchToLogin?: () => void;
+}
+
+export default function ForgotPwdPage({
+	onSwitchToLogin,
+}: ForgotPwdPageProps = {}) {
 	const [, navigate] = useLocation();
 	const { sendEmail } = useSendEmail();
 	const { confirmNewPwd } = useConfirmNewPwd();
@@ -26,48 +31,46 @@ export default function ForgotPwdPage() {
 		setIsPending(true);
 		await confirmNewPwd(email, code, newPass);
 		setIsPending(false);
-		navigate("/login");
+		if (onSwitchToLogin) {
+			onSwitchToLogin();
+		} else {
+			navigate("/");
+		}
 	};
 
 	return (
-		<div className="min-h-screen flex items-center justify-center bg-bg-page px-4 py-12">
-			<div className="w-full max-w-md">
-				<AuthLogo />
+		<div className="text-center">
+			<h1 className="text-2xl font-bold text-on-surface mb-1">
+				{step === 1 ? "Forgot Password" : "Reset Password"}
+			</h1>
+			<p className="text-sm text-on-surface-variant mb-6">
+				{step === 1
+					? "Enter your email to receive a reset code"
+					: "Enter the code sent to your email and your new password"}
+			</p>
 
-				<div className="bg-bg-card rounded-2xl shadow-sm border border-border p-8 text-center">
-					<h1 className="text-2xl font-bold text-text-heading mb-1">
-						{step === 1 ? "Forgot Password" : "Reset Password"}
-					</h1>
-					<p className="text-sm text-text-muted mb-6">
-						{step === 1
-							? "Enter your email to receive a reset code"
-							: "Enter the code sent to your email and your new password"}
-					</p>
+			{step === 1 ? (
+				<EmailForm onSubmit={handleRequestCode} isPending={isPending} />
+			) : (
+				<ResetPasswordForm
+					email={email}
+					onSubmit={handleResetPassword}
+					isPending={isPending}
+					onResubmitEmail={() => setStep(1)}
+				/>
+			)}
 
-					{step === 1 ? (
-						<EmailForm onSubmit={handleRequestCode} isPending={isPending} />
-					) : (
-						<ResetPasswordForm
-							email={email}
-							onSubmit={handleResetPassword}
-							isPending={isPending}
-							onResubmitEmail={() => setStep(1)}
-						/>
-					)}
-
-					<div className="mt-6 border-t border-border pt-6">
-						<p className="text-sm text-text-muted">
-							Remembered your password?{" "}
-							<button
-								type="button"
-								onClick={() => navigate("/login")}
-								className="text-primary font-medium hover:underline cursor-pointer"
-							>
-								Back to Sign in
-							</button>
-						</p>
-					</div>
-				</div>
+			<div className="mt-6 border-t border-outline-variant/50 pt-6">
+				<p className="text-sm text-on-surface-variant">
+					Remembered your password?{" "}
+					<button
+						type="button"
+						onClick={() => (onSwitchToLogin ? onSwitchToLogin() : navigate("/"))}
+						className="text-primary font-medium hover:underline cursor-pointer"
+					>
+						Back to Sign in
+					</button>
+				</p>
 			</div>
 		</div>
 	);

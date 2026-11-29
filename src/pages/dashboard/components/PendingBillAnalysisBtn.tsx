@@ -20,7 +20,7 @@ const PendingBillAnalysisBtn: React.FC<PendingBillAnalysisBtnProps> = () => {
 			disabled={isPending}
 			iconPosition="start"
 			onClick={handleAnalysis}
-			className="py-4 px-6 text-blue-500 shadow-xl shadow-blue-500/20"
+			className="py-3.5 px-6"
 		/>
 	);
 };

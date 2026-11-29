@@ -38,13 +38,13 @@ const Messages: React.FC<MessagesProps> = ({ messages, messagesEndRef }) => {
 						className={clsx(
 							"max-w-[80%] sm:max-w-[70%] rounded-2xl px-5 py-3.5 text-sm font-medium leading-relaxed shadow-sm",
 							msg.role === "assistant"
-								? "bg-primary text-white rounded-bl-sm"
-								: "bg-bg-page text-text-body rounded-br-sm border border-border",
+								? "bg-primary-container text-on-primary-fixed rounded-bl-sm"
+								: "bg-surface-container-high text-on-surface rounded-br-sm border border-outline-variant",
 						)}
 					>
 						{msg.content}
 						{msg.isStreaming && (
-							<span className="inline-block ml-2 w-2 h-4 bg-white opacity-40 animate-pulse rounded-full align-middle" />
+							<span className="inline-block ml-2 w-2 h-4 bg-current opacity-60 animate-pulse rounded-full align-middle" />
 						)}
 					</div>
 				</div>

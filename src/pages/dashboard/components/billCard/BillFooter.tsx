@@ -15,19 +15,19 @@ const BillFooter: FC<BillFooterProps> = ({
 	onDelete,
 	isDeleting,
 }) => (
-	<div className="flex items-center justify-around px-2 py-2 border-t border-gray-100 bg-white">
+	<div className="flex items-center justify-around px-2 py-2 border-t border-outline-variant/60 bg-surface-container-low">
 		<IconButton
 			icon={<ChatIcon size={18} />}
 			onClick={onChat}
 			tooltip="Chat with AI"
-			className="text-gray-400 hover:text-primary hover:bg-gray-100 rounded-full transition-all"
+			className="text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-full transition-all"
 		/>
 
 		<IconButton
 			icon={<ViewIcon size={18} />}
 			onClick={onView}
 			tooltip="View Details"
-			className="text-gray-400 hover:text-primary hover:bg-gray-100 rounded-full transition-all"
+			className="text-on-surface-variant hover:text-primary hover:bg-primary/10 rounded-full transition-all"
 		/>
 
 		<IconButton
@@ -35,7 +35,7 @@ const BillFooter: FC<BillFooterProps> = ({
 			onClick={onDelete}
 			disabled={isDeleting}
 			tooltip="Delete Bill"
-			className="text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all"
+			className="text-on-surface-variant hover:text-error hover:bg-error-bg rounded-full transition-all"
 		/>
 	</div>
 );

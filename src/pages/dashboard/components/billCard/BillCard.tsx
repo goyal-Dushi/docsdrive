@@ -31,7 +31,7 @@ const BillCard: React.FC<BillCardProps> = ({ bill, onChat, onView }) => {
 	};
 
 	return (
-		<div className="w-full max-w-[340px] h-max bg-white rounded-3xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col">
+		<div className="w-full max-w-[340px] h-max glass-card rounded-2xl overflow-hidden hover:border-primary/40 hover:shadow-glow-secondary hover:-translate-y-1 transition-all duration-300 group flex flex-col">
 			<BillImageSection products={products} files={files} />
 
 			<BillSummaryHeader

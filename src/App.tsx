@@ -6,41 +6,29 @@ import { UserProvider } from "@/context/UserContext";
 import {
 	BillDetailsPage,
 	ChatPage,
-	ConfirmSignupPage,
 	DashboardPage,
-	ForgotPwdPage,
-	LoginPage,
-	SignupPage,
+	LandingPage,
 	UploadPage,
 } from "@/pages";
 import ProtectedRoute from "./routes/ProtectedRoute";
 
-const AUTH_ROUTES = [
-	"/login",
-	"/signup",
-	"/confirm-signup",
-	"/forgot-password",
-];
+const PUBLIC_ROUTES = ["/"];
 
 function Layout() {
 	const [location] = useLocation();
-	const isAuthRoute = AUTH_ROUTES.includes(location);
+	const isPublicRoute = PUBLIC_ROUTES.includes(location);
 
 	return (
 		<>
 			<Analytics />
-			{!isAuthRoute && <AppHeader />}
+			{!isPublicRoute && <AppHeader />}
 			<Switch>
-				<Route path="/login" component={LoginPage} />
-				<Route path="/signup" component={SignupPage} />
-				<Route path="/forgot-password" component={ForgotPwdPage} />
-				<Route path="/confirm-signup" component={ConfirmSignupPage} />
+				<Route path="/" component={LandingPage} />
 				<ProtectedRoute>
 					<Route path="/bills/:id" component={BillDetailsPage} />
 					<Route path="/chat/:billNo" component={ChatPage} />
 					<Route path="/upload" component={UploadPage} />
 					<Route path="/dashboard" component={DashboardPage} />
-					<Route path="/" component={DashboardPage} />
 				</ProtectedRoute>
 			</Switch>
 		</>

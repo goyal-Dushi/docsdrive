@@ -16,23 +16,23 @@ export function AppHeader() {
 				global: true,
 			});
 			logout();
-			navigate("/login");
+			navigate("/");
 		} catch (err) {
 			console.error("Error logging out: ", err);
 		}
 	};
 
 	return (
-		<header className="sticky top-0 z-10 bg-bg-card border-b border-border px-4 sm:px-6 lg:px-8">
+		<header className="sticky top-0 z-10 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant/60 px-4 sm:px-6 lg:px-8">
 			<div className="max-w-7xl mx-auto h-14 flex items-center justify-between">
 				{/* Logo + title */}
 				<button
 					type="button"
-					onClick={() => navigate("/")}
+					onClick={() => navigate("/dashboard")}
 					className="flex items-center gap-2.5 cursor-pointer"
 				>
 					<HomeIcon />
-					<span className="font-bold text-text-heading hidden sm:block">
+					<span className="font-bold text-on-surface hidden sm:block">
 						{config.title ?? "DocsDrive"}
 					</span>
 				</button>
@@ -43,7 +43,7 @@ export function AppHeader() {
 						href="http://dushyantgoyal.dgwebdex.com"
 						target="_blank"
 						rel="noopener noreferrer"
-						className="text-xs font-medium text-text-muted hover:text-text-heading transition-colors hidden sm:block"
+						className="text-xs font-mono font-medium text-on-surface-variant hover:text-primary transition-colors hidden sm:block"
 					>
 						dgwebdex
 					</a>
