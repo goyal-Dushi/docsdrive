@@ -1,46 +1,52 @@
 @import "tailwindcss";
+@import "./theme.css";
 
-@theme {
-	/* Primary */
-	--color-primary: #2563eb;
-	--color-primary-dark: #1d4ed8;
-	--color-primary-light: #dbeafe;
+:root {
+	color-scheme: dark;
+	--color-scrollbar-track: var(--color-surface-container-lowest);
+	--color-scrollbar-thumb: var(--color-outline-variant);
+	scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}
 
-	/* Secondary / Neutral */
-	--color-secondary: #6b7280;
-	--color-secondary-dark: #4b5563;
+body {
+	background-color: var(--color-surface);
+	color: var(--color-on-surface);
+	font-family: var(--font-sans);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
 
-	/* Page & Card Backgrounds */
-	--color-bg-page: #f3f4f6;
-	--color-bg-card: #ffffff;
+/* Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+	overscroll-behavior: contain;
+}
 
-	/* Text */
-	--color-text-heading: #111827;
-	--color-text-body: #374151;
-	--color-text-muted: #9ca3af;
+dialog::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+	background-color: rgba(11, 14, 21, 0.78);
+	backdrop-filter: blur(8px);
+}
 
-	/* Status */
-	--color-success: #10b981;
-	--color-success-bg: #d1fae5;
-	--color-error: #ef4444;
-	--color-error-bg: #fee2e2;
+/* Reusable Obsidian Kinetic glassmorphism elevation surfaces */
+.glass-card {
+	background-color: rgba(29, 31, 39, 0.72);
+	backdrop-filter: blur(16px);
+	border: 1px solid rgba(61, 73, 76, 0.65);
+}
 
-	/* Info */
-	--color-info: #3b82f6;
-	--color-info-bg: #eff6ff;
+.glass-elevated {
+	background-color: rgba(39, 42, 50, 0.85);
+	backdrop-filter: blur(24px);
+	border: 1px solid rgba(76, 215, 246, 0.28);
+	box-shadow: 0 0 24px -4px rgba(76, 215, 246, 0.12);
+}
 
-	/* Warning */
-	--color-warning: #f59e0b;
-	--color-warning-bg: #fef3c7;
-
-	/* Border */
-	--color-border: #e5e7eb;
-	--color-border-dark: #d1d5db;
-
-	/* Font */
-	--font-sans:
-		"Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-		sans-serif;
+.glass-modal {
+	background-color: rgba(25, 27, 35, 0.96);
+	backdrop-filter: blur(32px);
+	border: 1px solid rgba(192, 193, 255, 0.28);
+	box-shadow: var(--shadow-modal);
 }
 
 @keyframes spin {
