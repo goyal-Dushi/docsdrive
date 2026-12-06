@@ -1,5 +1,6 @@
 import { Analytics } from "@vercel/analytics/react";
 import { Route, Switch, useLocation } from "wouter";
+import { AppFooter } from "@/components/footer";
 import { AppHeader } from "@/components/header";
 import { HeaderProvider } from "@/context/HeaderContext";
 import { UserProvider } from "@/context/UserContext";
@@ -19,19 +20,22 @@ function Layout() {
 	const isPublicRoute = PUBLIC_ROUTES.includes(location);
 
 	return (
-		<>
+		<div className="min-h-screen flex flex-col">
 			<Analytics />
 			{!isPublicRoute && <AppHeader />}
-			<Switch>
-				<Route path="/" component={LandingPage} />
-				<ProtectedRoute>
-					<Route path="/bills/:id" component={BillDetailsPage} />
-					<Route path="/chat/:billNo" component={ChatPage} />
-					<Route path="/upload" component={UploadPage} />
-					<Route path="/dashboard" component={DashboardPage} />
-				</ProtectedRoute>
-			</Switch>
-		</>
+			<div className="flex-1">
+				<Switch>
+					<Route path="/" component={LandingPage} />
+					<ProtectedRoute>
+						<Route path="/bills/:id" component={BillDetailsPage} />
+						<Route path="/chat/:billNo" component={ChatPage} />
+						<Route path="/upload" component={UploadPage} />
+						<Route path="/dashboard" component={DashboardPage} />
+					</ProtectedRoute>
+				</Switch>
+			</div>
+			{!isPublicRoute && <AppFooter />}
+		</div>
 	);
 }
 

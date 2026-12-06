@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { CheckIcon, CloseIcon, ExclamationIcon, WarningIcon } from "@/assets";
 import type { ToastType } from "../../context/ToastContext";
 
 interface ToastProps {
@@ -34,53 +35,11 @@ const Toast = ({ id, type, message, timeout, onRemove }: ToastProps) => {
 	const getIcon = () => {
 		switch (type) {
 			case "success":
-				return (
-					<svg
-						className="w-5 h-5 text-success"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<path
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							strokeWidth="2"
-							d="M5 13l4 4L19 7"
-						/>
-					</svg>
-				);
+				return <CheckIcon className="w-5 h-5 text-success" />;
 			case "warning":
-				return (
-					<svg
-						className="w-5 h-5 text-warning"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<path
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							strokeWidth="2"
-							d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
-						/>
-					</svg>
-				);
+				return <WarningIcon className="w-5 h-5 text-warning" />;
 			case "error":
-				return (
-					<svg
-						className="w-5 h-5 text-error"
-						fill="none"
-						stroke="currentColor"
-						viewBox="0 0 24 24"
-					>
-						<path
-							strokeLinecap="round"
-							strokeLinejoin="round"
-							strokeWidth="2"
-							d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-						/>
-					</svg>
-				);
+				return <ExclamationIcon className="w-5 h-5 text-error" />;
 		}
 	};
 
@@ -94,21 +53,10 @@ const Toast = ({ id, type, message, timeout, onRemove }: ToastProps) => {
 			<button
 				type="button"
 				onClick={() => onRemove(id)}
-				className="shrink-0 transition-opacity hover:opacity-70"
+				aria-label="Dismiss notification"
+				className="shrink-0 transition-opacity hover:opacity-70 cursor-pointer"
 			>
-				<svg
-					className="w-4 h-4"
-					fill="none"
-					stroke="currentColor"
-					viewBox="0 0 24 24"
-				>
-					<path
-						strokeLinecap="round"
-						strokeLinejoin="round"
-						strokeWidth="2"
-						d="M6 18L18 6M6 6l12 12"
-					/>
-				</svg>
+				<CloseIcon className="w-4 h-4" />
 			</button>
 		</div>
 	);

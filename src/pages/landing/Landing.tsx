@@ -2,7 +2,6 @@ import { fetchAuthSession } from "aws-amplify/auth";
 import {
 	ArrowRight,
 	Clock,
-	FolderHeart,
 	History,
 	MessageSquare,
 	ShieldCheck,
@@ -10,7 +9,9 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
+import { HomeIcon } from "@/assets";
 import { Dialog } from "@/components/dialog";
+import { AppFooter } from "@/components/footer";
 import ForgotPwdPage from "@/pages/forgotPwd/ForgotPwd";
 import LoginPage from "@/pages/login/Login";
 import ConfirmSignupPage from "@/pages/signup/ConfirmSignup";
@@ -94,9 +95,7 @@ export default function LandingPage() {
 			<header className="fixed top-0 left-0 w-full z-40 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/40">
 				<div className="w-full h-16 px-4 sm:px-8 flex items-center justify-between max-w-7xl mx-auto">
 					<div className="flex items-center gap-2.5">
-						<span className="w-8 h-8 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
-							<FolderHeart size={18} />
-						</span>
+						<HomeIcon className="w-6 h-6" />
 						<span className="text-base font-semibold tracking-tight text-on-surface">
 							Docs Drive{" "}
 							<span className="text-primary font-normal text-xs ml-1 font-mono">
@@ -277,30 +276,7 @@ export default function LandingPage() {
 			</main>
 
 			{/* Footer */}
-			<footer className="w-full bg-surface-container-lowest border-t border-outline-variant/30 mt-8">
-				<div className="w-full px-4 sm:px-8 py-6 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-on-surface-variant">
-					<div className="flex items-center gap-2">
-						<span className="w-7 h-7 rounded-lg bg-primary/15 border border-primary/30 flex items-center justify-center text-primary">
-							<FolderHeart size={16} />
-						</span>
-						<span className="text-sm font-semibold tracking-tight text-on-surface">
-							Docs Drive
-						</span>
-					</div>
-					<p className="text-[11px] font-mono text-center md:text-left">
-						© 2026{" "}
-						<a
-							href="https://dushyantgoyal.dgwebdex.com"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="hover:text-primary transition-colors underline underline-offset-2"
-						>
-							dgwebdex
-						</a>
-						. All rights reserved.
-					</p>
-				</div>
-			</footer>
+			<AppFooter />
 
 			{/* Unified Auth Dialog (backdrop click disabled; Esc + close button dismiss) */}
 			<Dialog

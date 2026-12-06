@@ -1,7 +1,10 @@
 import { signOut } from "aws-amplify/auth";
+import { LogOut } from "lucide-react";
+import { useId, useState } from "react";
 import { useLocation } from "wouter";
 import { HomeIcon } from "@/assets";
 import { Button } from "@/components/button";
+import { Dialog } from "@/components/dialog";
 import { useHeaderConfig } from "@/context/HeaderContext";
 import { useUser } from "@/context/UserContext";
 
@@ -9,68 +12,97 @@ export function AppHeader() {
 	const [, navigate] = useLocation();
 	const { config } = useHeaderConfig();
 	const { logout } = useUser();
+	const [isLogoutDialogOpen, setIsLogoutDialogOpen] = useState(false);
+	const [isLoggingOut, setIsLoggingOut] = useState(false);
+	const dialogTitleId = useId();
 
 	const handleLogout = async () => {
 		try {
+			setIsLoggingOut(true);
 			await signOut({
 				global: true,
 			});
 			logout();
+			setIsLogoutDialogOpen(false);
 			navigate("/");
 		} catch (err) {
 			console.error("Error logging out: ", err);
+		} finally {
+			setIsLoggingOut(false);
 		}
 	};
 
 	return (
-		<header className="sticky top-0 z-10 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant/60 px-4 sm:px-6 lg:px-8">
-			<div className="max-w-7xl mx-auto h-14 flex items-center justify-between">
-				{/* Logo + title */}
-				<button
-					type="button"
-					onClick={() => navigate("/dashboard")}
-					className="flex items-center gap-2.5 cursor-pointer"
-				>
-					<HomeIcon />
-					<span className="font-bold text-on-surface hidden sm:block">
-						{config.title ?? "DocsDrive"}
-					</span>
-				</button>
-
-				{/* Right slot + logout */}
-				<div className="flex items-center gap-4">
-					<a
-						href="http://dushyantgoyal.dgwebdex.com"
-						target="_blank"
-						rel="noopener noreferrer"
-						className="text-xs font-mono font-medium text-on-surface-variant hover:text-primary transition-colors hidden sm:block"
+		<>
+			<header className="sticky top-0 z-10 bg-surface-container-low/80 backdrop-blur-xl border-b border-outline-variant/60 px-4 sm:px-6 lg:px-8">
+				<div className="max-w-7xl mx-auto h-14 flex items-center justify-between">
+					{/* Logo + title */}
+					<button
+						type="button"
+						onClick={() => navigate("/dashboard")}
+						className="flex items-center gap-2.5 cursor-pointer"
 					>
-						dgwebdex
-					</a>
-					<Button
-						label="Log Out"
-						variant="secondary"
-						icon={
-							<svg
-								width="15"
-								height="15"
-								viewBox="0 0 24 24"
-								fill="none"
-								stroke="currentColor"
-								strokeWidth="2"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-							>
-								<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-								<polyline points="16 17 21 12 16 7" />
-								<line x1="21" y1="12" x2="9" y2="12" />
-							</svg>
-						}
-						iconPosition="start"
-						onClick={handleLogout}
-					/>
+						<HomeIcon />
+						<span className="font-bold text-on-surface hidden sm:block">
+							{config.title ?? "DocsDrive"}
+						</span>
+					</button>
+
+					{/* Right slot + logout */}
+					<div className="flex items-center gap-4">
+						<Button
+							label="Log Out"
+							variant="secondary"
+							icon={<LogOut size={15} />}
+							iconPosition="start"
+							onClick={() => setIsLogoutDialogOpen(true)}
+						/>
+					</div>
 				</div>
-			</div>
-		</header>
+			</header>
+
+			<Dialog
+				open={isLogoutDialogOpen}
+				onClose={() => {
+					if (!isLoggingOut) setIsLogoutDialogOpen(false);
+				}}
+				ariaLabelledBy={dialogTitleId}
+			>
+				<div className="flex flex-col gap-5">
+					<div className="flex items-start gap-4 pr-6">
+						<span className="w-10 h-10 rounded-lg bg-error-bg border border-error/30 flex items-center justify-center text-error shrink-0">
+							<LogOut size={18} />
+						</span>
+						<div>
+							<h2
+								id={dialogTitleId}
+								className="text-lg font-bold text-on-surface"
+							>
+								Log out of {config.title ?? "DocsDrive"}?
+							</h2>
+							<p className="text-sm text-on-surface-variant mt-1">
+								You will be signed out of your current session and returned to
+								the home page.
+							</p>
+						</div>
+					</div>
+
+					<div className="flex items-center justify-end gap-3 pt-2 border-t border-outline-variant/50">
+						<Button
+							label="Cancel"
+							variant="secondary"
+							onClick={() => setIsLogoutDialogOpen(false)}
+							disabled={isLoggingOut}
+						/>
+						<Button
+							label={isLoggingOut ? "Logging out…" : "Log Out"}
+							variant="primary"
+							onClick={handleLogout}
+							disabled={isLoggingOut}
+						/>
+					</div>
+				</div>
+			</Dialog>
+		</>
 	);
 }
