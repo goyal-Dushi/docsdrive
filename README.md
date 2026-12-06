@@ -50,16 +50,16 @@ graph TD
 -   **Context-Aware OCR**: High accuracy achieved by combining visual context with document text.
 -   **RAG-Powered Conversations**: Real-time WebSocket-based chat to interact with your document data.
 -   **Smart Storage**: Serverless architecture for high scalability and security.
--   **Premium UI**: A sleek, modern dashboard built with React and Tailwind CSS.
+-   **Obsidian Kinetic UI**: Dark-mode interface themed via a single global Tailwind CSS v4 config (`src/theme.css`), with a public landing page and in-dialog authentication (`/`), chronological dashboard (`/dashboard`), and confirmation modals.
 
 ---
 
 ## 💻 Tech Stack
 
--   **Frontend**: React (Vite), TypeScript, Tailwind CSS, Wouter, TanStack Query.
+-   **Frontend**: React 19 (Vite), TypeScript, Tailwind CSS v4, Wouter, TanStack Query, Xior, Lucide React.
 -   **Backend**: AWS Lambda, API Gateway, WebSocket API.
 -   **AI Services**: AWS Textract, Amazon Bedrock (Nova Lite & Titan Embeddings).
--   **Storage**: Amazon S3, Amazon DynamoDB.
+-   **Storage & Delivery**: Amazon S3, Amazon DynamoDB, Amazon CloudFront.
 -   **Auth**: Amazon Cognito via AWS Amplify.
 
 ---
@@ -85,7 +85,8 @@ Follow these steps to get the project running locally:
     VITE_AWSREGION=your_region
     VITE_COGNITO_USERPOOLID=your_userpool_id
     VITE_COGNITO_CLIENTID=your_client_id
-    VITE_API_GATEWAY_DOMAIN_DEV=your_api_url
+    VITE_API_GATEWAY_DOMAIN_DEV=your_dev_api_url # optional in dev mode (defaults to http://localhost:3000)
+    VITE_API_GATEWAY_DOMAIN_PROD=your_prod_api_url # required for production builds
     VITE_WS_URL=your_websocket_url
     VITE_CLOUDFRONT_DOMAIN=your_cloudfront_url
     ```
