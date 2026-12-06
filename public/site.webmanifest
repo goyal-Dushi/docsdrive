@@ -1,0 +1,16 @@
+{
+	"name": "DocsDrive",
+	"short_name": "DocsDrive",
+	"description": "Chronological receipt, invoice, and hardware warranty intelligence powered by AI.",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#10131a",
+	"theme_color": "#10131a",
+	"icons": [
+		{
+			"src": "/docsdrive.svg",
+			"sizes": "any",
+			"type": "image/svg+xml"
+		}
+	]
+}

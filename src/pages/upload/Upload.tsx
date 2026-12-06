@@ -2,12 +2,17 @@ import { useState } from "react";
 import { useLocation } from "wouter";
 import { SpinnerIcon } from "@/assets";
 import { Button } from "@/components/button";
+import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 import { encodeBillName } from "@/utils";
 import { DocumentUpload, ProductUpload } from "./components";
 import useUpload from "./hooks/useUpload";
 import type { ProductEntry, UploadedFile } from "./types";
 
 export default function UploadPage() {
+	useDocumentSeo({
+		title: "Upload Bill | DocsDrive",
+		robots: "noindex, nofollow",
+	});
 	const [, navigate] = useLocation();
 
 	const [files, setFiles] = useState<UploadedFile[]>([]);

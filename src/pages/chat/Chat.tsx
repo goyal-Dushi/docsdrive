@@ -2,23 +2,30 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocation, useParams } from "wouter";
 import { GoBackIcon } from "@/assets";
 import { Button } from "@/components/button";
+import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 import { useWebSocket } from "@/hooks/useWebSocket";
-import { PageHeader, ChatBox } from "./components";
+import { ChatBox, PageHeader } from "./components";
 
 const WS_BASE_URL = import.meta.env.VITE_WS_URL;
 
-interface ChatPageProps { }
+interface ChatPageProps {}
 
 const ChatPage: React.FC<ChatPageProps> = () => {
+	useDocumentSeo({
+		title: "AI Assistant | DocsDrive",
+		robots: "noindex, nofollow",
+	});
 	const [, navigate] = useLocation();
 	const { billNo } = useParams<{ billNo: string }>();
 	const storageKey = `chat_${billNo}`;
 
-	const { messages, status, isSending, sendMessage, disconnect } = useWebSocket({
-		billNo,
-		url: WS_BASE_URL,
-		storageKey,
-	});
+	const { messages, status, isSending, sendMessage, disconnect } = useWebSocket(
+		{
+			billNo,
+			url: WS_BASE_URL,
+			storageKey,
+		},
+	);
 
 	const [input, setInput] = useState("");
 	const messagesEndRef = useRef<HTMLDivElement | null>(null);

@@ -12,6 +12,7 @@ import { useLocation } from "wouter";
 import { HomeIcon } from "@/assets";
 import { Dialog } from "@/components/dialog";
 import { AppFooter } from "@/components/footer";
+import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 import ForgotPwdPage from "@/pages/forgotPwd/ForgotPwd";
 import LoginPage from "@/pages/login/Login";
 import ConfirmSignupPage from "@/pages/signup/ConfirmSignup";
@@ -61,6 +62,11 @@ const FEATURES = [
 ];
 
 export default function LandingPage() {
+	useDocumentSeo({
+		title:
+			"DocsDrive — Chronological Receipt, Invoice & Warranty Intelligence | dgwebdex",
+		robots: "index, follow",
+	});
 	const [, navigate] = useLocation();
 	const [authView, setAuthView] = useState<AuthView>(null);
 	const [confirmContext, setConfirmContext] = useState<ConfirmContext>({

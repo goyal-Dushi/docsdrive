@@ -2,11 +2,16 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
 import { ExclamationIcon, GoBackIcon } from "@/assets";
+import { useDocumentSeo } from "@/hooks/useDocumentSeo";
 import { useHttp } from "@/hooks/useHttp";
 import type { BillDetail } from "@/types/bill";
 import DetailsView from "./DetailsView";
 
 export default function BillDetailsPage() {
+	useDocumentSeo({
+		title: "Bill Details | DocsDrive",
+		robots: "noindex, nofollow",
+	});
 	const params = useParams<{ id: string }>();
 	const http = useHttp();
 	const [billData, setBillData] = useState<BillDetail | null>(null);

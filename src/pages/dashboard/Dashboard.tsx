@@ -2,15 +2,20 @@ import { useQuery } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import { ExclamationIcon, PlusIcon } from "@/assets";
 import { Button } from "@/components/button";
-import { useHttp } from "@/hooks/useHttp";
-import { type Bill, BillCardSkeleton, BillCard } from "./components";
 import { useUser } from "@/context/UserContext";
+import { useDocumentSeo } from "@/hooks/useDocumentSeo";
+import { useHttp } from "@/hooks/useHttp";
+import { type Bill, BillCard, BillCardSkeleton } from "./components";
 
 interface BillResponse {
 	data: Record<string, Bill[]>;
 }
 
 export default function DashboardPage() {
+	useDocumentSeo({
+		title: "Dashboard | DocsDrive",
+		robots: "noindex, nofollow",
+	});
 	const [, navigate] = useLocation();
 	const http = useHttp();
 	const { user } = useUser();
@@ -18,8 +23,9 @@ export default function DashboardPage() {
 	const { data, isLoading, isError, error } = useQuery({
 		queryKey: ["dashboard-data", user?.username],
 		queryFn: async () => {
-			const response =
-				await http.get<{ data: BillResponse["data"] }>("/getDashboardData");
+			const response = await http.get<{ data: BillResponse["data"] }>(
+				"/getDashboardData",
+			);
 			return response.data;
 		},
 		retry: 2,

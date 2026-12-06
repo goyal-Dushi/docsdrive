@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard
+Disallow: /upload
+Disallow: /bills/
+Disallow: /chat/
 
 Sitemap: https://docsdrive.dgwebdex.com/sitemap.xml
